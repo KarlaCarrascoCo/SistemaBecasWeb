@@ -1,0 +1,53 @@
+﻿@model SistemaBecasWeb.Models.SolicitudBeca
+
+@{
+    ViewData["Title"] = "Eliminar Solicitud";
+}
+
+<h2 class="text-danger">
+    Eliminar Solicitud
+</h2>
+
+<div class="alert alert-warning">
+
+    ¿Está seguro que desea eliminar esta solicitud?
+
+</div>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-4">Nombre Estudiante</dt>
+    <dd class="col-sm-8">@Model.NombreEstudiante</dd>
+
+    <dt class="col-sm-4">RUT</dt>
+    <dd class="col-sm-8">@Model.Rut</dd>
+
+    <dt class="col-sm-4">Carrera</dt>
+    <dd class="col-sm-8">@Model.Carrera</dd>
+
+    <dt class="col-sm-4">Promedio de Notas</dt>
+    <dd class="col-sm-8">@Model.PromedioNotas</dd>
+
+    <dt class="col-sm-4">Puntaje</dt>
+    <dd class="col-sm-8">@Model.Puntaje</dd>
+
+    <dt class="col-sm-4">Resultado</dt>
+    <dd class="col-sm-8">@Model.Resultado</dd>
+
+</dl>
+
+<form asp-action="Delete">
+
+    <input type="hidden" asp-for="IdSolicitud" />
+
+    <button type="submit" class="btn btn-danger">
+        Confirmar Eliminación
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancelar
+    </a>
+
+</form>

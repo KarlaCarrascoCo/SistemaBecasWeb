@@ -1,0 +1,92 @@
+﻿@model SistemaBecasWeb.Models.SolicitudBeca
+
+<h2 class="text-success">
+    Detalle de Solicitud
+</h2>
+
+<hr />
+
+<dl class="row">
+
+    <dt class="col-sm-4">ID Solicitud</dt>
+    <dd class="col-sm-8">@Model.IdSolicitud</dd>
+
+    <dt class="col-sm-4">Nombre Estudiante</dt>
+    <dd class="col-sm-8">@Model.NombreEstudiante</dd>
+
+    <dt class="col-sm-4">RUT</dt>
+    <dd class="col-sm-8">@Model.Rut</dd>
+
+    <dt class="col-sm-4">Carrera</dt>
+    <dd class="col-sm-8">@Model.Carrera</dd>
+
+    <dt class="col-sm-4">Promedio de Notas</dt>
+    <dd class="col-sm-8">@Model.PromedioNotas</dd>
+
+    <dt class="col-sm-4">Ingreso Familiar</dt>
+    <dd class="col-sm-8">
+        $@Model.IngresoFamiliar.ToString("N0")
+    </dd>
+
+    <dt class="col-sm-4">Integrantes de la Familia</dt>
+    <dd class="col-sm-8">@Model.IntegrantesFamilia</dd>
+
+    <dt class="col-sm-4">Situación Laboral</dt>
+    <dd class="col-sm-8">@Model.SituacionLaboral</dd>
+
+    <dt class="col-sm-4">Puntaje Obtenido</dt>
+    <dd class="col-sm-8">@Model.Puntaje</dd>
+
+    <dt class="col-sm-4">Resultado Preliminar</dt>
+    <dd class="col-sm-8">
+
+        @if (Model.Resultado == "Recomendada")
+        {
+            <span class="badge bg-success">
+                Recomendada
+            </span>
+        }
+        else if (Model.Resultado == "En revisión")
+        {
+            <span class="badge bg-warning text-dark">
+                En revisión
+            </span>
+        }
+        else
+        {
+            <span class="badge bg-danger">
+                No recomendada
+            </span>
+        }
+
+    </dd>
+
+    <dt class="col-sm-4">Estado Solicitud</dt>
+    <dd class="col-sm-8">
+        @Model.EstadoSolicitud
+    </dd>
+
+    <dt class="col-sm-4">Fecha Solicitud</dt>
+    <dd class="col-sm-8">
+        @Model.FechaSolicitud.ToString("dd/MM/yyyy")
+    </dd>
+
+</dl>
+
+@if (Model.Resultado == "No recomendada")
+{
+    <div class="alert alert-danger">
+        Esta solicitud no cumple actualmente con el puntaje mínimo recomendado para asignación de beca.
+    </div>
+}
+
+<a asp-action="Edit"
+       asp-route-id="@Model.IdSolicitud"
+       class="btn btn-success">
+    Editar
+</a>
+
+<a asp-action="Index"
+       class="btn btn-secondary">
+    Volver
+</a>

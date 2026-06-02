@@ -1,0 +1,152 @@
+﻿@using System.Linq
+@model IEnumerable<SistemaBecasWeb.Models.SolicitudBeca>
+
+@{
+    ViewData["Title"] = "Gestión de Solicitudes";
+}
+
+<h2 class="text-success mb-4">
+    Gestión de Solicitudes
+</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">
+        Nueva Solicitud
+    </a>
+</p>
+
+<table class="table table-striped table-hover table-bordered shadow-sm">
+
+    <thead class="table-success">
+        <tr>
+            <th>ID</th>
+            <th>Estudiante</th>
+            <th>RUT</th>
+            <th>Carrera</th>
+            <th>Promedio</th>
+            <th>Puntaje</th>
+            <th>Resultado Preliminar</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @item.IdSolicitud
+                </td>
+
+                <td>
+                    @item.NombreEstudiante
+                </td>
+
+                <td style="white-space: nowrap;">
+                    @item.Rut
+                </td>
+
+                <td>
+                    @item.Carrera
+                </td>
+
+                <td>
+                    @item.PromedioNotas.ToString("0.00")
+                </td>
+
+                <td>
+                    @item.Puntaje
+                </td>
+
+                <td>
+
+                    @if (item.Resultado == "Recomendada")
+                    {
+                        <span class="badge bg-success">
+                            Recomendada
+                        </span>
+                    }
+                    else if (item.Resultado == "En revisión")
+                    {
+                        <span class="badge bg-warning text-dark">
+                            En revisión
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+                            No recomendada
+                        </span>
+                    }
+
+                </td>
+
+                <td>
+
+                    @if (item.EstadoSolicitud == "Aprobada")
+                    {
+                        <span class="badge bg-success">
+                            Aprobada
+                        </span>
+                    }
+                    else if (item.EstadoSolicitud == "Rechazada")
+                    {
+                        <span class="badge bg-danger">
+                            Rechazada
+                        </span>
+                    }
+                    else if (item.EstadoSolicitud == "En revisión")
+                    {
+                        <span class="badge bg-warning text-dark">
+                            En revisión
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">
+                            Pendiente
+                        </span>
+                    }
+
+                </td>
+
+                <td>
+
+                    <a asp-action="Details"
+                           asp-route-id="@item.IdSolicitud"
+                           class="btn btn-outline-primary btn-sm">
+                        Detalle
+                    </a>
+
+                    <a asp-action="Edit"
+                           asp-route-id="@item.IdSolicitud"
+                           class="btn btn-outline-success btn-sm">
+                        Editar
+                    </a>
+
+                    <a asp-action="Delete"
+                           asp-route-id="@item.IdSolicitud"
+                           class="btn btn-outline-danger btn-sm">
+                        Eliminar
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+@if (Model.Any(x => x.Resultado == "No recomendada"))
+{
+    <div class="alert alert-warning mt-3">
+
+        Solicitudes ingresadas por debajo del puntaje mínimo recomendado para asignación de beca.
+
+    </div>
+}
